@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paylinks - Gana compartiendo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151c32;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+button{background:#8055e9;color:white;border:0;padding:14px 20px;border-radius:10px;font-weight:bold}
+main{padding:25px 18px;max-width:650px;margin:auto}
+h1{font-size:36px}
+p{color:#b9c1d4;line-height:1.6}
+.card{background:#171f35;padding:22px;border-radius:16px;margin-top:24px}
+input{width:100%;padding:15px;border-radius:9px;border:1px solid #59627a;background:#0c1020;color:white;margin:12px 0}
+.stat{display:flex;justify-content:space-between;margin:15px 0}
+small{color:#a78bfa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Paylinks 💜</div>
+<button onclick="alert('Registro próximamente')">Registrarse</button>
+</header>
+<main>
+<h1>Gana dinero compartiendo enlaces.</h1>
+<p>Crea enlaces, comparte con el mundo y consulta tus ganancias desde una sola plataforma.</p>
+<div class="card">
+<h2>🔗 Crear un enlace</h2>
+<p>Pega aquí el enlace que quieres compartir.</p>
+<input id="url" type="url" placeholder="https://ejemplo.com">
+<button onclick="crear()">Crear enlace</button>
+<p id="resultado"></p>
+</div>
+<div class="card">
+<h2>💰 Tu panel de ganancias</h2>
+<div class="stat"><span>Ganancias</span><b>$0.00</b></div>
+<div class="stat"><span>Visitas</span><b>0</b></div>
+<div class="stat"><span>Saldo disponible</span><b>$0.00</b></div>
+<small>Vista de demostración</small>
+</div>
+<div class="card">
+<h2>🌎 Paylinks internacional</h2>
+<p>Una plataforma para usuarios de todo el mundo, con diferentes métodos de retiro según cada país.</p>
+</div>
+</main>
+<script>
+function crear(){
+const u=document.getElementById('url').value;
+if(!u || !/^https?:\/\//i.test(u)){
+alert('Introduce un enlace válido que comience con https://');
+return;
+}
+document.getElementById('resultado').textContent='Enlace recibido. La creación real estará disponible cuando conectemos el servidor.';
+}
+</script>
+</body>
+</html>
